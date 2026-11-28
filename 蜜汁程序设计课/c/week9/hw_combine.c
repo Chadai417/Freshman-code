@@ -58,5 +58,6 @@ int main()
             printf("%d ",output[i]);
         }
     }
+    free(a);free(b);free(output);
     return 0;
 }
