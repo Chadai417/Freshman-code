@@ -12,7 +12,7 @@ int main(){
     for(int i=0;i<100;i++){
         if (string1[i]==substring[0]){
             for(int j=0;j<100;j++){
-                if (substring[j]==0){
+                if (substring[j]=='\0'){
                 issubstring=1;
                 break;
                 }
