@@ -19,6 +19,7 @@ int main(){
                 if(string1[i+j]!=substring[j]){
                     break;
                 }
+
             }
         }
     }
