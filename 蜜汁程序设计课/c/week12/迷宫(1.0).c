@@ -6,24 +6,33 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-int*maze=NULL;
-void walk(int x,int y){
-    static int count=0;
-    if(x==0&&y==0){
-        return count;
+int**maze=NULL;
+int walk(int x,int y){
+    int count=0;
+    if(x==0){
+        count=0;
+    }
+    if(y==0){
+        count=0;
     }
     else{
-        
+        count=walk(x-1,y)*(maze[x-1][y]==0)+walk(x,y-1)*(maze[x][y-1]==0);
     }
+    return count;
 }
 int main(){
     int xcount,ycount;
     scanf("%d %d",&xcount,&ycount);
-    int*[ycount] maze=malloc(ycount*sizeof(int*));
+    maze = malloc(xcount * sizeof(int *));
+    for (int i = 0; i < xcount; i++)
+        {maze[i] = malloc(ycount * sizeof(int));}
     for (int i=0;i<xcount;i++){
         for(int j=0;j<ycount;j++){
             scanf("%d",&maze[i][j]);
         }
     }
-    int index[2]={0,0};
+    int count=walk(xcount,ycount);
+    printf("%d",count);
+    free(maze);
+    return 0;
 }
